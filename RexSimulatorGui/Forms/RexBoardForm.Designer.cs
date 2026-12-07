@@ -291,6 +291,8 @@ namespace RexSimulatorGui.Forms
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.RexBoardForm_FormClosing);
             this.Load += new System.EventHandler(this.RexBoardForm_Load);
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.RexBoardForm_Paint);
+			this.Resize += new System.EventHandler(this.RexBoardForm_Resize);
+			this.Activated += new System.EventHandler(this.RexBoardForm_Activated);
             this.groupBox1.ResumeLayout(false);
             this.groupBox2.ResumeLayout(false);
             this.statusStrip1.ResumeLayout(false);

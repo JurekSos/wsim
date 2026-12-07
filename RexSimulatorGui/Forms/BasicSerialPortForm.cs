@@ -495,5 +495,27 @@ namespace RexSimulatorGui.Forms
 			}
 		}
         #endregion
+
+		/*
+		#region overrides
+		protected override CreateParams CreateParams
+		{
+			get
+			{
+				//Get the CreateParams property of the base form
+				CreateParams cp = base.CreateParams;
+				//Extend it to make this a WS_EX_TOOLWINDOW
+				cp.ExStyle |= 0x80;
+
+				Console.WriteLine(cp.Style.ToString("X"));
+				Console.WriteLine(cp.ClassStyle.ToString("X"));
+				Console.WriteLine(cp.ExStyle.ToString("X"));
+
+				return cp;
+			}
+		}
+		#endregion
+		*/
+		//TODO
     }
 }

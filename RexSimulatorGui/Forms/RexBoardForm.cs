@@ -63,6 +63,7 @@ namespace RexSimulatorGui.Forms
         private PeripheralMemoryForm mTimerConfigForm;
 
         private List<Form> mSubforms;
+		private List<System.Windows.Forms.CheckBox> mCheckBoxes;
 
         private long mLastTickCount = 0;
         private DateTime mLastTickCountUpdate = DateTime.Now;
@@ -73,6 +74,8 @@ namespace RexSimulatorGui.Forms
         private bool mRunning = true;
         private bool mStepping = false;
         private bool mRunOverBreakpoint = false;
+
+		private bool mRunningOnWindows;
         #endregion
 
         #region Constructor
@@ -98,6 +101,7 @@ namespace RexSimulatorGui.Forms
 
             //Set up all forms
             mSubforms = new List<Form>();
+			mCheckBoxes = new List<System.Windows.Forms.CheckBox>();
             mSerialForm1 = new BasicSerialPortForm(mRexBoard.Serial1);
             mSerialForm2 = new BasicSerialPortForm(mRexBoard.Serial2);
             mGpRegisterForm = new RegisterForm(mRexBoard.CPU.mGpRegisters, false);
@@ -128,11 +132,26 @@ namespace RexSimulatorGui.Forms
             mSubforms.Add(mParallelConfigForm);
             mSubforms.Add(mTimerConfigForm);
             
+			mCheckBoxes.Add(serialForm1Checkbox);
+			mCheckBoxes.Add(serialForm2Checkbox);
+			mCheckBoxes.Add(gprCheckbox);
+			mCheckBoxes.Add(sprCheckbox);
+			mCheckBoxes.Add(memoryCheckbox);
+			mCheckBoxes.Add(interruptButtonCheckbox);
+			mCheckBoxes.Add(serialConfig1Checkbox);
+			mCheckBoxes.Add(serialConfig2Checkbox);
+			mCheckBoxes.Add(parallelConfigCheckbox);
+			mCheckBoxes.Add(timerConfigCheckbox);
+
             //Wire up event handlers
             foreach (Form f in mSubforms)
             {
                 f.VisibleChanged += new EventHandler(SubForm_VisibleChanged);
+				// f.Owner = this;
+				f.ShowInTaskbar = false;
             }
+
+			mRunningOnWindows = Environment.OSVersion.Platform == PlatformID.Win32NT;
 
             //Set the GUI update timer going!
             updateTimer.Start();
@@ -213,16 +232,22 @@ namespace RexSimulatorGui.Forms
             }
             else
             {
-                mSerialForm1.Visible = serialForm1Checkbox.Checked;
-                mSerialForm2.Visible = serialForm2Checkbox.Checked;
-                mGpRegisterForm.Visible = gprCheckbox.Checked;
-                mSpRegisterForm.Visible = sprCheckbox.Checked;
-                mRamForm.Visible = memoryCheckbox.Checked;
-                mInterruptButtonForm.Visible = interruptButtonCheckbox.Checked;
-                mSerialConfigForm1.Visible = serialConfig1Checkbox.Checked;
-                mSerialConfigForm2.Visible = serialConfig2Checkbox.Checked;
-                mParallelConfigForm.Visible = parallelConfigCheckbox.Checked;
-                mTimerConfigForm.Visible = timerConfigCheckbox.Checked;
+				for(int i = 0; i < mSubforms.Count; ++i)
+				{
+					bool oldVal = mSubforms[i].Visible;
+					mSubforms[i].Visible = mCheckBoxes[i].Checked;
+
+					//Check that the visibility was only just set to true
+					if(!oldVal && mCheckBoxes[i].Checked)
+					{
+						//Fixes a linux/mono specific bug where the form gets shown in the taskbar after being hidden and brought back despite ShowInTaskbar being false
+						if(!mRunningOnWindows)
+						{
+							mSubforms[i].ShowInTaskbar = true;
+						}
+						mSubforms[i].ShowInTaskbar = false;
+					}
+				}
             }
         }
 
@@ -240,16 +265,10 @@ namespace RexSimulatorGui.Forms
             }
             else
             {
-                serialForm1Checkbox.Checked = mSerialForm1.Visible;
-                serialForm2Checkbox.Checked = mSerialForm2.Visible;
-                gprCheckbox.Checked = mGpRegisterForm.Visible;
-                sprCheckbox.Checked = mSpRegisterForm.Visible;
-                memoryCheckbox.Checked = mRamForm.Visible;
-                interruptButtonCheckbox.Checked = mInterruptButtonForm.Visible;
-                serialConfig1Checkbox.Checked = mSerialConfigForm1.Visible;
-                serialConfig2Checkbox.Checked = mSerialConfigForm2.Visible;
-                parallelConfigCheckbox.Checked = mParallelConfigForm.Visible;
-                timerConfigCheckbox.Checked = mTimerConfigForm.Visible;
+				for(int i = 0; i < mCheckBoxes.Count; ++i)
+				{
+					mCheckBoxes[i].Checked = mSubforms[i].Visible;
+				}
             }
         }
 
@@ -303,6 +322,41 @@ namespace RexSimulatorGui.Forms
         {
             rexWidget1.Invalidate();
         }
+
+		/// <summary>
+		/// Brings back all open subforms together with the main form
+		/// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+		private void RexBoardForm_Activated(object sender, EventArgs e)
+		{
+			for(int i = 0; i < mCheckBoxes.Count; ++i)
+			{
+				if(mCheckBoxes[i].Checked)
+					mSubforms[i].Activate();
+			}
+			this.Focus();
+		}
+
+		/// <summary>
+		/// Minimizes all open forms together.
+		/// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+		private void RexBoardForm_Resize(object sender, EventArgs e)
+		{
+			bool isMinimised = this.WindowState == FormWindowState.Minimized;
+
+			if(isMinimised)
+			{
+				for(int i = 0; i < mCheckBoxes.Count; ++i)
+				{
+					if(mCheckBoxes[i].Checked)
+						mSubforms[i].WindowState = FormWindowState.Minimized;
+				}
+			}
+		}
+
         #endregion
 
         #region Private Methods
@@ -398,6 +452,8 @@ namespace RexSimulatorGui.Forms
             mRunOverBreakpoint = true;
             ((Button)sender).Text = mRunning ? "Stop" : "Run";
             ((Button)sender).BackColor = mRunning ? Color.Green : Color.Red;
+
+			mSerialForm1.WindowState = FormWindowState.Normal;
         }
 
         /// <summary>
@@ -411,6 +467,8 @@ namespace RexSimulatorGui.Forms
                 runButton.PerformClick();
             mStepping = true;
             mRunning = true;
+
+			mSerialForm1.WindowState = FormWindowState.Minimized;
         }
 
         /// <summary>
