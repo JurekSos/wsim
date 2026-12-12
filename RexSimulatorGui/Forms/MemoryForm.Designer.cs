@@ -77,6 +77,7 @@ namespace RexSimulatorGui.Forms
             this.columnHeader4});
             this.memoryListView.Dock = System.Windows.Forms.DockStyle.Fill;
             this.memoryListView.FullRowSelect = true;
+            this.memoryListView.HideSelection = false;
             this.memoryListView.Location = new System.Drawing.Point(0, 0);
             this.memoryListView.Name = "memoryListView";
             this.memoryListView.Size = new System.Drawing.Size(547, 511);
@@ -139,49 +140,49 @@ namespace RexSimulatorGui.Forms
             // pcToolStripMenuItem
             // 
             this.pcToolStripMenuItem.Name = "pcToolStripMenuItem";
-            this.pcToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.pcToolStripMenuItem.Size = new System.Drawing.Size(113, 22);
             this.pcToolStripMenuItem.Text = "$pc";
             this.pcToolStripMenuItem.Click += new System.EventHandler(this.pcToolStripMenuItem_Click);
             // 
             // spToolStripMenuItem
             // 
             this.spToolStripMenuItem.Name = "spToolStripMenuItem";
-            this.spToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.spToolStripMenuItem.Size = new System.Drawing.Size(113, 22);
             this.spToolStripMenuItem.Text = "$sp";
             this.spToolStripMenuItem.Click += new System.EventHandler(this.spToolStripMenuItem_Click);
             // 
             // raToolStripMenuItem
             // 
             this.raToolStripMenuItem.Name = "raToolStripMenuItem";
-            this.raToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.raToolStripMenuItem.Size = new System.Drawing.Size(113, 22);
             this.raToolStripMenuItem.Text = "$ra";
             this.raToolStripMenuItem.Click += new System.EventHandler(this.raToolStripMenuItem_Click);
             // 
             // evecToolStripMenuItem
             // 
             this.evecToolStripMenuItem.Name = "evecToolStripMenuItem";
-            this.evecToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.evecToolStripMenuItem.Size = new System.Drawing.Size(113, 22);
             this.evecToolStripMenuItem.Text = "$evec";
             this.evecToolStripMenuItem.Click += new System.EventHandler(this.evecToolStripMenuItem_Click);
             // 
             // earToolStripMenuItem
             // 
             this.earToolStripMenuItem.Name = "earToolStripMenuItem";
-            this.earToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.earToolStripMenuItem.Size = new System.Drawing.Size(113, 22);
             this.earToolStripMenuItem.Text = "$ear";
             this.earToolStripMenuItem.Click += new System.EventHandler(this.earToolStripMenuItem_Click);
             // 
             // rbaseToolStripMenuItem
             // 
             this.rbaseToolStripMenuItem.Name = "rbaseToolStripMenuItem";
-            this.rbaseToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.rbaseToolStripMenuItem.Size = new System.Drawing.Size(113, 22);
             this.rbaseToolStripMenuItem.Text = "$rbase";
             this.rbaseToolStripMenuItem.Click += new System.EventHandler(this.rbaseToolStripMenuItem_Click);
             // 
             // ptableToolStripMenuItem
             // 
             this.ptableToolStripMenuItem.Name = "ptableToolStripMenuItem";
-            this.ptableToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.ptableToolStripMenuItem.Size = new System.Drawing.Size(113, 22);
             this.ptableToolStripMenuItem.Text = "$ptable";
             this.ptableToolStripMenuItem.Click += new System.EventHandler(this.ptableToolStripMenuItem_Click);
             // 
@@ -193,6 +194,7 @@ namespace RexSimulatorGui.Forms
             this.Controls.Add(this.memoryListView);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
+            this.MinimizeBox = false;
             this.Name = "MemoryForm";
             this.Text = "MemoryForm";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MemoryForm_FormClosing);

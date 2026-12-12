@@ -70,6 +70,7 @@ namespace RexSimulatorGui.Forms
             this.columnHeader3,
             this.columnHeader4});
             this.listView1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listView1.HideSelection = false;
             this.listView1.Location = new System.Drawing.Point(0, 0);
             this.listView1.Name = "listView1";
             this.listView1.Size = new System.Drawing.Size(505, 142);
@@ -103,6 +104,7 @@ namespace RexSimulatorGui.Forms
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(505, 142);
             this.Controls.Add(this.listView1);
+            this.MinimizeBox = false;
             this.Name = "PeripheralMemoryForm";
             this.Text = "PeripheralMemoryForm";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.PeripheralMemoryForm_FormClosing);
