@@ -31,6 +31,7 @@ using System.Threading;
 using RexSimulator.Hardware.Wramp;
 using System.Reflection;
 using System.Media;
+using System.Diagnostics;
 
 namespace RexSimulatorGui.Forms
 {
@@ -147,7 +148,6 @@ namespace RexSimulatorGui.Forms
             foreach (Form f in mSubforms)
             {
                 f.VisibleChanged += new EventHandler(SubForm_VisibleChanged);
-				// f.Owner = this;
 				f.ShowInTaskbar = false;
             }
 
@@ -332,27 +332,70 @@ namespace RexSimulatorGui.Forms
 		{
 			for(int i = 0; i < mCheckBoxes.Count; ++i)
 			{
-				if(mCheckBoxes[i].Checked)
-					mSubforms[i].Activate();
-			}
-			this.Focus();
-		}
+                if (mCheckBoxes[i].Checked)
+                {
+                    if (mRunningOnWindows)
+                    {
+                        mSubforms[i].WindowState = FormWindowState.Normal;
+                    }
+                    else
+                    {
+                        //TODO - test
+                        mSubforms[i].Activate();
+                        //Linux/mono bug where updating the window state doesn't work
+                        //mCheckBoxes[i].Checked = false;
+                        //mCheckBoxes[i].Checked = true;
+                    }
+                    mSubforms[i].FormBorderStyle = FormBorderStyle.Sizable;
+                    //For some reason, every other time the application is clicked off of and restored from the taskbar, the checked windows don't appear.
+                    //Manualy focusing them fixes this issue
+                    mSubforms[i].Focus();
+                }
+            }
+            this.Focus();
+        }
 
-		/// <summary>
-		/// Minimizes all open forms together.
-		/// </summary>
+        /// <summary>
+        /// Minimizes all open forms together.
+        /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-		private void RexBoardForm_Resize(object sender, EventArgs e)
+        private void RexBoardForm_Deactivate(object sender, EventArgs e)
+        {
+            //Check if a differenct program is now focused (i.e it wasn't another one of our forms that took focus)
+            bool otherProgramActive = Form.ActiveForm == null;
+
+            if (otherProgramActive)
+            {
+                for (int i = 0; i < mCheckBoxes.Count; ++i)
+                {
+                    if (mCheckBoxes[i].Checked)
+                    {
+                        mSubforms[i].FormBorderStyle = FormBorderStyle.SizableToolWindow;
+                        mSubforms[i].WindowState = FormWindowState.Minimized;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Minimizes all open forms together.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void RexBoardForm_Resize(object sender, EventArgs e)
 		{
 			bool isMinimised = this.WindowState == FormWindowState.Minimized;
 
 			if(isMinimised)
 			{
-				for(int i = 0; i < mCheckBoxes.Count; ++i)
-				{
-					if(mCheckBoxes[i].Checked)
-						mSubforms[i].WindowState = FormWindowState.Minimized;
+                for (int i = 0; i < mCheckBoxes.Count; ++i)
+                {
+                    if (mCheckBoxes[i].Checked)
+                    {
+                        mSubforms[i].FormBorderStyle = FormBorderStyle.SizableToolWindow;
+                        mSubforms[i].WindowState = FormWindowState.Minimized;
+                    }
 				}
 			}
 		}
