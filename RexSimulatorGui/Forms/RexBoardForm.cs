@@ -340,16 +340,9 @@ namespace RexSimulatorGui.Forms
                     }
                     else
                     {
-                        //TODO - test
                         mSubforms[i].Activate();
-                        //Linux/mono bug where updating the window state doesn't work
-                        //mCheckBoxes[i].Checked = false;
-                        //mCheckBoxes[i].Checked = true;
                     }
                     mSubforms[i].FormBorderStyle = FormBorderStyle.Sizable;
-                    //For some reason, every other time the application is clicked off of and restored from the taskbar, the checked windows don't appear.
-                    //Manualy focusing them fixes this issue
-                    mSubforms[i].Focus();
                 }
             }
             this.Focus();
@@ -393,7 +386,6 @@ namespace RexSimulatorGui.Forms
                 {
                     if (mCheckBoxes[i].Checked)
                     {
-                        mSubforms[i].FormBorderStyle = FormBorderStyle.SizableToolWindow;
                         mSubforms[i].WindowState = FormWindowState.Minimized;
                     }
 				}
@@ -495,8 +487,6 @@ namespace RexSimulatorGui.Forms
             mRunOverBreakpoint = true;
             ((Button)sender).Text = mRunning ? "Stop" : "Run";
             ((Button)sender).BackColor = mRunning ? Color.Green : Color.Red;
-
-			mSerialForm1.WindowState = FormWindowState.Normal;
         }
 
         /// <summary>
@@ -510,8 +500,6 @@ namespace RexSimulatorGui.Forms
                 runButton.PerformClick();
             mStepping = true;
             mRunning = true;
-
-			mSerialForm1.WindowState = FormWindowState.Minimized;
         }
 
         /// <summary>
