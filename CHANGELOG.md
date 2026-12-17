@@ -1,5 +1,9 @@
 # Change History for wsim and rexsim
 
+## 3.4.0
+
+ * SREC Files can now be added as command line arguments to automatically load them into memory.
+
 ## 3.3.4
 
 * Add a warning notice to the status bar if low performance is detected.

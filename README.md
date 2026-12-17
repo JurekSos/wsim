@@ -21,6 +21,9 @@ on Windows.
 Either double-clicking `RexSimulatorGui/bin/Debug/RexSimulatorGui.exe` or
 running `$ mono RexSimulatorGui.exe` will launch the program.
 
+An SREC file can also be added as a command line aargument to load it into
+memory on start.
+
 On first open, two windows will appear: The main board, and the first serial
 port. This serial port is used for communication with WRAMPmon. Type `?` for
 help, or simply run `load` to upload a program file. Dragging an .srec into the
