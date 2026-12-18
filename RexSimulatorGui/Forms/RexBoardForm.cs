@@ -159,10 +159,28 @@ namespace RexSimulatorGui.Forms
 
 		public RexBoardForm(string fileName) : this()
 		{
-			mSerialForm1.Load += delegate(object sender, EventArgs e)
+			//Check correct file type
+			if(fileName.EndsWith(".srec"))
 			{
-				SerialForm1_Load(sender, e, fileName);	
-			};
+				new Thread(
+					() => 
+					{
+					//TODO
+						//Wait for form to finish loading and be ready for input
+						Thread.Sleep(1000); //BAD - DOESNT ACCOUNT FOR SLOW LOAD - NEEDS FIXING
+						while (mRexBoard.TickCounter < TARGET_CLOCK_RATE / 2)
+						{
+							//Wait for the number of ticks to have exceeded the number we would expect in half a second
+							Thread.Sleep(20);
+						}
+						//Upload the file
+						mSerialForm1.UploadSrec(fileName);
+					}).Start();
+			}
+			else
+			{
+				MessageBox.Show("Argument passed was not an SREC file.");
+			}
 		}
         #endregion
 
@@ -271,25 +289,6 @@ namespace RexSimulatorGui.Forms
 				}
             }
         }
-
-		/// <summary>
-		/// Uploads a .srec file via serial port 1 once it has loaded
-		/// </summary>
-		/// <param name="sender"></param>
-		/// <param name="e"></param>
-		/// <param name="fileName"></param>
-		private void SerialForm1_Load(object sender, EventArgs e, string fileName)
-		{
-			//TODO - review
-			new Thread(
-				() => 
-				{
-					//Wait for form to finish loading and be ready for input
-					Thread.Sleep(500); //BAD - DOESNT ACCOUNT FOR SLOW LOAD - NEEDS FIXING
-					//Upload the file
-					mSerialForm1.UploadProgram(fileName);
-				}).Start();
-		}
 
         private void RexBoardForm_Load(object sender, EventArgs e)
         {

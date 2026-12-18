@@ -436,22 +436,6 @@ namespace RexSimulatorGui.Forms
             }
             r.Close();
         }
-
-		/// <summary>
-		/// Inputs a load command into the serial port and then loads the files
-		/// </summary>
-		private void UploadSrec(object parameter)
-		{
-			//TODO
-			string line = "load\n";
-			for (int i = 0; i < line.Length; i++)
-			{
-				mSerialPort.Send(line[i]);
-			}
-			//Wait for load command to be processed before uploading the file
-			Thread.Sleep(10); //Don't like the sleep here - maybe replace with instruction count check to deal with variable execution speed
-			UploadFileWorker(parameter);
-		}
         #endregion
 
         #region Public Methods
@@ -473,49 +457,20 @@ namespace RexSimulatorGui.Forms
         }
 
 		/// <summary>
-		/// Uploads a .srec file to load onto the board.
-		/// If the file type is not srec, then a message will be output to the serial port instead
+		/// Inputs a load command into the serial port and then loads the files
 		/// </summary>
-        /// <param name="fileName">The file to upload, must be .srec</param>
-		/// <returns>A boolean representing whether the upload was successfully started</returns>
-		public bool UploadProgram(string fileName)
+		public void UploadSrec(string fileName)
 		{
-			//Check correct file type
-			if(fileName.EndsWith(".srec"))
+			//TODO
+			string line = "load\n";
+			for (int i = 0; i < line.Length; i++)
 			{
-				//Load the file
-                mUploadFileWorker = new Thread(new ParameterizedThreadStart(UploadSrec));
-                mUploadFileWorker.Start(fileName);
-				return true;
+				mSerialPort.Send(line[i]);
 			}
-			else
-			{
-				//TODO - output message to serial port
-				return false;
-			}
+			//Wait for load command to be processed before uploading the file
+			Thread.Sleep(10); //Don't like the sleep here - maybe replace with instruction count check to deal with variable execution speed
+			UploadFileWorker(fileName);
 		}
         #endregion
-
-		/*
-		#region overrides
-		protected override CreateParams CreateParams
-		{
-			get
-			{
-				//Get the CreateParams property of the base form
-				CreateParams cp = base.CreateParams;
-				//Extend it to make this a WS_EX_TOOLWINDOW
-				cp.ExStyle |= 0x80;
-
-				Console.WriteLine(cp.Style.ToString("X"));
-				Console.WriteLine(cp.ClassStyle.ToString("X"));
-				Console.WriteLine(cp.ExStyle.ToString("X"));
-
-				return cp;
-			}
-		}
-		#endregion
-		*/
-		//TODO
     }
 }
