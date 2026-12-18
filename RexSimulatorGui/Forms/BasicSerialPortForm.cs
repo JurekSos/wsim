@@ -428,14 +428,19 @@ namespace RexSimulatorGui.Forms
             while (!r.EndOfStream)
             {
                 string line = r.ReadLine();
-                for (int i = 0; i < line.Length; i++)
-                {
-                    mSerialPort.Send(line[i]);
-                }
+				sendLine(line);
                 mSerialPort.Send('\n');
             }
             r.Close();
         }
+
+		private void sendLine(string line)
+		{
+			for (int i = 0; i < line.Length; i++)
+			{
+				mSerialPort.Send(line[i]);
+			}
+		}
         #endregion
 
         #region Public Methods
@@ -459,17 +464,18 @@ namespace RexSimulatorGui.Forms
 		/// <summary>
 		/// Inputs a load command into the serial port and then loads the files
 		/// </summary>
-		public void UploadSrec(string fileName)
+		public void UploadSrec(string fileName, bool autorun)
 		{
 			//TODO
-			string line = "load\n";
-			for (int i = 0; i < line.Length; i++)
-			{
-				mSerialPort.Send(line[i]);
-			}
+			sendLine("load\n");
 			//Wait for load command to be processed before uploading the file
 			Thread.Sleep(10); //Don't like the sleep here - maybe replace with instruction count check to deal with variable execution speed
 			UploadFileWorker(fileName);
+
+			if(autorun)
+			{
+				sendLine("go\n");
+			}
 		}
         #endregion
     }

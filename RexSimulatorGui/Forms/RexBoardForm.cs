@@ -157,7 +157,7 @@ namespace RexSimulatorGui.Forms
             updateTimer.Start();
         }
 
-		public RexBoardForm(string fileName) : this()
+		public RexBoardForm(string fileName, bool autorun) : this()
 		{
 			//Check correct file type
 			if(fileName.EndsWith(".srec"))
@@ -165,16 +165,14 @@ namespace RexSimulatorGui.Forms
 				new Thread(
 					() => 
 					{
-					//TODO
 						//Wait for form to finish loading and be ready for input
-						Thread.Sleep(1000); //BAD - DOESNT ACCOUNT FOR SLOW LOAD - NEEDS FIXING
 						while (mRexBoard.TickCounter < TARGET_CLOCK_RATE / 2)
 						{
 							//Wait for the number of ticks to have exceeded the number we would expect in half a second
 							Thread.Sleep(20);
 						}
 						//Upload the file
-						mSerialForm1.UploadSrec(fileName);
+						mSerialForm1.UploadSrec(fileName, autorun);
 					}).Start();
 			}
 			else

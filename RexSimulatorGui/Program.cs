@@ -34,9 +34,9 @@ namespace RexSimulatorGui
         [STAThread]
         static void Main(string[] args)
         {
-			if(args.Length > 1)
+			if(args.Length > 2)
 			{
-				Console.WriteLine("Usage: " + System.AppDomain.CurrentDomain.FriendlyName + " [srec file]");
+				Console.WriteLine("Usage: " + System.AppDomain.CurrentDomain.FriendlyName + " [srec file] + [autorun]");
 			}
 			else
 			{
@@ -45,7 +45,7 @@ namespace RexSimulatorGui
 				if(args.Length == 0)
 					Application.Run(new RexSimulatorGui.Forms.RexBoardForm());
 				else
-					Application.Run(new RexSimulatorGui.Forms.RexBoardForm(args[0]));
+					Application.Run(new RexSimulatorGui.Forms.RexBoardForm(args[0], args.Length == 2));
 			}
         }
     }
